@@ -19,4 +19,6 @@ git config user.name "Username"
 git config user.email "email@email.com"
 git config core.sshCommand "ssh -i ~/.ssh/id_ed22519_firstname"
 ```
+Replace `Username` with First Last or with your github username (this doesnt matter because GitHub uses your email to push properly - the user.name just gets put into commit messages). Replace `email@email.com` with your email. Replace `id_ed22519_firstname` with your ssh key under `~/.ssh/`
+
 That will ensure that commits/pushes within that repo will belong to the correct person. Drawback being that each person has their own repo folder they work in.
