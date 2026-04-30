@@ -2,7 +2,7 @@
 ## On the Jetson
 We are doing this by generating a separate ssh key per person (e.g., `~/.ssh/id_ed25519_aaron` for aaron).
 
-After adding that ssh key to your github account. We clone the repo with convention `firstname_githubrepo`, so for this repo `firstname-stereo-pipeline`.
+After adding that ssh key to your github account. We clone the repo with convention `firstname-githubrepo`, so for this repo `firstname-stereo-pipeline`.
 
 We then create a local git config for each repo that has 3 elements: username, email, ssh-key path. This allows for operations within that repo to point to a specific person
 
