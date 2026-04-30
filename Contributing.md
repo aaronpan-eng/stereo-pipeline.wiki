@@ -12,6 +12,7 @@ Create ssh key (replace the email@email.com with your email and firstname with y
 ```
 ssh-keygen -t ed25519 -C "email@email.com" -f ~/.ssh/id_ed25519_firstname
 ```
+See github ssh-key setup instructions here: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
 
 Then clone the repo. And inside the repo set
 ```
