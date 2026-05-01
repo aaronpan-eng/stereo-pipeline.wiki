@@ -23,3 +23,10 @@ git config core.sshCommand "ssh -i ~/.ssh/id_ed22519_firstname"
 Replace `Username` with First Last or with your github username (this doesnt matter because GitHub uses your email to push properly - the user.name just gets put into commit messages). Replace `email@email.com` with your email. Replace `id_ed22519_firstname` with your ssh key under `~/.ssh/`
 
 That will ensure that commits/pushes within that repo will belong to the correct person. Drawback being that each person has their own repo folder they work in.
+
+## How to ssh into the Jetson
+We are using tailscale for easy ssh into the machines. Tailscale is a secure way to ssh without the use of vpn it creates a "tailscale ip" that stays the same across all networks and devices - so you just have to have Tailscale installed on both machines (2 line bash install and setup)
+
+We use a neufr email account and shared password to use tailscale across the jetson devices.
+
+<INSERT INSTRUCTIONS>
