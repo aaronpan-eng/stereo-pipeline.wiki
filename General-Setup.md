@@ -219,3 +219,33 @@ subprocess.check_call(["gsettings","set",schema,key,str(lst).replace("'", '"')])
 print("Pinned:", app)
 PY
 ```
+
+
+## Configuring Radio
+ 
+### Doodle Labs Radio — MAVLink Mesh Setup
+ 
+### 1. Set up the physical connection
+ 
+Connect the Doodle Labs radio via Ethernet, then assign an IP on the same subnet and bring the interface up:
+ 
+```bash
+sudo ip addr add 10.223.x.x/16 dev en...
+sudo ip link set en... up
+```
+ 
+> Replace `10.223.x.x` with your chosen IP and `en...` with your actual interface name (check with `ip link`).
+ 
+### 2. Configure via the web UI
+ 
+Navigate to the Doodle Labs web UI using the radio's IP address in a browser, then:
+ 
+1. Go to **Advanced**
+2. Navigate to **Services → GCS Finder Configuration**
+   - Enable GCS Finder
+   - Set the port to **14550**
+### 3. Configure the firewall
+ 
+1. Navigate to **Network Configuration → Firewall → Traffic Rules**
+2. Find **Allow Mavlink Router** and enable it
+3. Edit the rule to use the same port (**14550**)
