@@ -100,3 +100,122 @@ After rebooting, verify the new power modes are available:
 sudo nvpmodel -q
 ```
 
+
+## Configuring Cameras
+ 
+### 1. Set the device tree
+ 
+Edit the extlinux config to point to the correct device tree for your camera setup:
+ 
+```bash
+sudo nano /boot/extlinux/extlinux.conf
+```
+ 
+Add the following line:
+ 
+```
+FDT /boot/tegra234-orin-nano-cti-NGX021-AVT-CSI2-2CAM.dtb
+```
+ 
+Then reboot:
+ 
+```bash
+sudo reboot
+```
+ 
+### 2. Verify the cameras are detected
+ 
+Check the kernel log for any CSI/MIPI errors after reboot:
+ 
+```bash
+sudo dmesg | grep -iE "csi|mipi|error|timeout"
+```
+ 
+Test the camera stream with GStreamer:
+ 
+```bash
+gst-launch-1.0 v4l2src device=/dev/video0 ! \
+"video/x-raw, format=UYVY, width=2464, height=2056" ! \
+videocrop top=200 left=200 right=200 bottom=200 ! \
+nvvidconv flip-method=2 ! \
+"video/x-raw(memory:NVMM), width=1232, height=1024" ! \
+nveglglessink
+```
+ 
+### 3. List available camera controls
+ 
+Install `v4l-utils` so `v4l2-ctl` is available:
+ 
+```bash
+sudo apt install v4l-utils
+```
+ 
+List all controls for the camera device:
+ 
+```bash
+v4l2-ctl -d /dev/video0 --list-ctrls
+```
+
+
+
+
+## Installing Browser to avoid SELinux Error
+ 
+The default Snap-based Firefox install causes SELinux errors on the Jetson. Install the binary directly from Mozilla instead.
+ 
+> For additional troubleshooting see this NVIDIA forum thread:
+> https://forums.developer.nvidia.com/t/neither-chromium-nor-firefox-work-with-my-jetson-orin-nano/338669/18
+ 
+### 1. Download and run Firefox
+ 
+```bash
+wget "https://ftp.mozilla.org/pub/firefox/releases/147.0.2/linux-aarch64/en-US/firefox-147.0.2.tar.xz" -O firefox.tar.xz
+tar -xJf firefox.tar.xz
+cd firefox
+./firefox
+```
+ 
+### 2. Create a desktop entry
+ 
+```bash
+nano ~/.local/share/applications/firefox-manual.desktop
+```
+ 
+Paste the following into the file:
+ 
+```ini
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Firefox
+Comment=Web Browser
+Exec=/home/frl/firefox/firefox %u
+Icon=/home/frl/firefox/browser/chrome/icons/default/default128.png
+Terminal=false
+Categories=Network;WebBrowser;
+StartupWMClass=firefox
+```
+ 
+Then make it executable and register it:
+ 
+```bash
+chmod +x ~/.local/share/applications/firefox-manual.desktop
+update-desktop-database ~/.local/share/applications
+```
+ 
+### 3. Pin to the taskbar
+ 
+```bash
+python3 - <<'PY'
+import ast, subprocess
+schema = "org.gnome.shell"
+key = "favorite-apps"
+cur = subprocess.check_output(["gsettings","get",schema,key], text=True).strip()
+lst = ast.literal_eval(cur)
+app = "firefox-manual.desktop"
+if app not in lst:
+    lst.append(app)
+subprocess.check_call(["gsettings","set",schema,key,str(lst).replace("'", '"')])
+print("Pinned:", app)
+PY
+```
