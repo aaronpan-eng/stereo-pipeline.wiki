@@ -244,6 +244,7 @@ Navigate to the Doodle Labs web UI using the radio's IP address in a browser, th
 2. Navigate to **Services → GCS Finder Configuration**
    - Enable GCS Finder
    - Set the port to **14550**
+   - Set the baud to **115200**
 ### 3. Configure the firewall
  
 1. Navigate to **Network Configuration → Firewall → Traffic Rules**
